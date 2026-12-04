@@ -1,6 +1,6 @@
 ---
 name: hydrafetch
-description: Use Hydrafetch for live web scraping, site mapping, search, structured extraction, brand and logo lookup, design systems, screenshots, news, open jobs and hiring changes, bulk crawl or batch jobs, and monitors that report when pages, sites or searches change. Trigger when a user needs current public-web data, clean Markdown from a page, typed JSON from websites, a company's logo or brand details, or high-volume web processing, or wants to know when a page or site changes, even when they do not mention Hydrafetch explicitly.
+description: Use Hydrafetch for live web scraping, site mapping, search, structured extraction, brand and logo lookup, design systems, screenshots, news, open jobs and hiring changes, company and investor records, bulk crawl or batch jobs, and monitors that report when pages, sites or searches change. Trigger when a user needs current public-web data, clean Markdown from a page, typed JSON from websites, a company's logo or brand details, a company's size, industry or headquarters, investors and the companies they backed, or high-volume web processing, or wants to know when a page or site changes, even when they do not mention Hydrafetch explicitly.
 license: MIT
 ---
 
@@ -30,6 +30,11 @@ The two surfaces use different schemes, so do not carry one over to the other. R
 | Find recent news about a company or topic, with dates | News | 1 + 1 per article read, free when none |
 | Find open jobs for a role across companies | Jobs search | 1 per 10 jobs, free when none |
 | See what a company opened or closed in hiring since a date | Hiring changes | 1 per company with jobs |
+| Look up one company's record: industry, size, headquarters, founding year | Company | 5 per company found, free when not found |
+| Find companies by industry, country, size or founding year | Company search | 1 per company returned |
+| Turn a company name into the companies it most likely is | Company resolve | 1 when it returns a candidate |
+| Find investors by type, the stages they back, country or how recently they invested | Investor search | 1 per investor returned |
+| Read one investor and the companies it backed | Investor, portfolio | 1 per investor found, 1 per 10 portfolio companies returned |
 | Convert one page to clean Markdown | Scrape | 1 |
 | Retrieve rendered or raw source markup | HTML / raw HTML | 1 |
 | Discover URLs without fetching every page | Map | 1 |
@@ -51,6 +56,8 @@ A failed request is never billed, and the price does not change with how hard th
 A crawl stays in the section its starting URL is in, so a crawl of `/docs` reads only the docs. Set `crawlEntireDomain: true` only when the user wants the whole site. A crawl or batch that is no longer wanted can be stopped with `DELETE` on its id, and the pages not yet read cost nothing. When a page fills in late, `waitForSelector` with a CSS selector for the content waits for it; `mobile: true` reads the page as a phone would. Leave both off unless the page needs them.
 
 When the user wants to know about changes over time, create a monitor once with `POST /v1/web/monitors` instead of writing a schedule that re-reads and diffs pages. A target is `{"type": "pages", "urls": [...]}` for changes to what pages say, `{"type": "site", "url": "..."}` for pages that appear or go away, or `{"type": "search", "query": "..."}` for results never seen before. Add a plain-words `goal` when only some changes matter, and a `webhook` to be told; otherwise read `GET /v1/web/monitors/{id}/checks`, or `monitor_changes` over MCP. Monitors are on paid plans, run from every 15 minutes to weekly (hourly at most with a search target), and a daily schedule is almost always enough.
+
+Companies and investors come from an index that answers straight away. Look a company up with `GET /v1/web/companies/enrich?domain=acme.com` (or `linkedin=` with its LinkedIn page), filter companies with `POST /v1/web/companies/search`, and turn a bare name into likely companies with `POST /v1/web/companies/resolve`. Investors are firms and funds, and companies that also invest: filter them with `POST /v1/web/investors/search`, read one with `GET /v1/web/investors/{id}`, and list the companies it backed, most recent round first, with `GET /v1/web/investors/{id}/portfolio`. Searches page with `nextCursor`, sent back with the same filters. A company enrich that answers with `enriching: true` had not read that company yet: it returns what it could read now, and asking again later returns a fuller record. A company or investor we cannot find comes back as `data: null` and costs nothing: say it was not found rather than filling the record in from a scrape.
 
 ## Route to the right skill
 
@@ -79,7 +86,7 @@ Two more pages are worth knowing about, and neither is a skill:
 
 When Hydrafetch MCP tools are available:
 
-1. Select the tool whose name directly matches the intent: `scrape`, `map`, `search`, `news`, `extract`, `brand`, `logo`, `styleguide`, `screenshot`, `images`, `jobs_search`, `company_hiring_changes`, and for monitors `monitor_create`, `monitor_list`, `monitor_changes`, `monitor_run`, `monitor_update`, `monitor_delete`.
+1. Select the tool whose name directly matches the intent: `scrape`, `map`, `search`, `news`, `extract`, `brand`, `logo`, `styleguide`, `screenshot`, `images`, `jobs_search`, `company_hiring_changes`, `company`, `company_search`, `company_resolve`, `investor_search`, `investor`, and for monitors `monitor_create`, `monitor_list`, `monitor_changes`, `monitor_run`, `monitor_update`, `monitor_delete`.
 2. Read its input schema before constructing arguments.
 3. Use read-only tools without extra confirmation. Confirm with the user before `monitor_create`, `monitor_update`, `monitor_run` or `monitor_delete`: a monitor keeps spending credits on its schedule until it is paused or deleted.
 4. Return source URLs and relevant response metadata.
