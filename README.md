@@ -24,6 +24,10 @@ Point an agent at the index, or copy a `SKILL.md` into whatever skills directory
 
 You need a Hydrafetch API key for anything in here to run. New workspaces get free credits with no card: https://app.hydrafetch.com
 
+## Copies in the plugin repos
+
+[Hydrafetch/mcp](https://github.com/Hydrafetch/mcp) and [Hydrafetch/grok-plugin](https://github.com/Hydrafetch/grok-plugin) carry their own copy of `skills/`, because Rakazo, Gemini CLI and Grok Build read skills from the plugin's own repo. After changing a skill here, run `scripts/sync-plugins.sh` from this repo with both plugin repos checked out next to it, then commit and push each one. In `grok-plugin`, also raise `version` in `.grok-plugin/plugin.json`, since the Grok marketplace moves its pinned commit only when the version changes. `scripts/sync-plugins.sh --check` reports any copy that has drifted.
+
 ## Contributing
 
 A skill earns its place by encoding a *sequence* or a *judgement*, not by restating one endpoint. `research-a-company` is a skill because the order matters and the cheap call usually suffices; "call the scrape endpoint" is not.
