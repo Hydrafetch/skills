@@ -102,7 +102,7 @@ Consult the live documentation before guessing a field or enum:
 - Credentials and what needs the human: <https://hydrafetch.com/auth.md>
 - Documentation index: <https://hydrafetch.com/llms.txt>
 - Agent reference: <https://hydrafetch.com/agents.md>
-- API documentation: <https://docs.hydrafetch.com>
+- API documentation: <https://hydrafetch.com/docs>
 - OpenAPI spec: <https://api.hydrafetch.com/openapi.json>
 
 Basic request pattern:
