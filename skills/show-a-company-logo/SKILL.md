@@ -25,7 +25,7 @@ That is a complete image URL. It goes straight in an `<img>` tag, a CSS `backgro
      alt="Stripe" width="32" height="32" />
 ```
 
-The `hf_pk_` key is publishable by design. It is meant to be in page source, it is locked to the domains you register, and it cannot read anything else in the account. **Do not use a secret API key here** — if you find yourself proxying logo requests through your own backend to hide a key, you have the wrong key.
+The `hf_pk_` key is publishable by design. It is meant to be in page source, it is locked to the domains you register, and it cannot read anything else in the account. **Do not use a secret API key here.** If you find yourself proxying logo requests through your own backend to hide a key, you have the wrong key.
 
 | Parameter | Values | Notes |
 | --- | --- | --- |
@@ -36,14 +36,14 @@ The `hf_pk_` key is publishable by design. It is meant to be in page source, it 
 
 Set `referrerPolicy="strict-origin-when-cross-origin"` on the tag if your app sends `no-referrer`. Domain locking reads the referrer, and a stripped one looks like an unregistered origin.
 
-## On a server: use the JSON endpoint
+## On a server: read the brand's assets
 
 ```
-GET https://api.hydrafetch.com/v1/web/brand/logo?domain=stripe.com&theme=dark&type=icon
+GET https://api.hydrafetch.com/v1/web/brand?domain=stripe.com
 X-API-Key: {secret key}
 ```
 
-Returns the URL plus what was chosen — format, dimensions, variant. One credit. Use this when you are storing a reference, populating a database column, deciding layout from the real dimensions, or working somewhere that has no browser.
+`assets` lists every mark we hold for the company, each with its `kind` (`wordmark`, `symbol`, `favicon`), `variant` (`light`, `dark`, `mono`), `url`, `format`, `width` and `height`. Five credits, and you get the colours, fonts and socials with it. Use this when you are storing a reference, populating a database column, deciding layout from the real dimensions, or working somewhere that has no browser. If you only need to show the mark, the image link above is cheaper.
 
 ## Choosing theme and type
 
@@ -51,7 +51,7 @@ Returns the URL plus what was chosen — format, dimensions, variant. One credit
 
 Use `auto` only when the surface follows the viewer's system theme. An adaptive mark carries the rule inside the image, and an image loaded through an `<img>` tag cannot see the page it sits on, only the viewer's operating system setting. So if the app has its own light and dark toggle, `auto` is wrong every time a visitor sets that toggle against their OS. Resolve the theme in the app and pass `light` or `dark`.
 
-`icon` for anything small or square — table rows, avatars, favicons, dense lists. `wordmark` when there is horizontal room and the name should be readable: logo walls, "trusted by" strips, invoice headers, slide footers.
+`icon` for anything small or square: table rows, avatars, favicons, dense lists. `wordmark` when there is horizontal room and the name should be readable: logo walls, "trusted by" strips, invoice headers, slide footers.
 
 ## Fallbacks, which is where this usually goes wrong
 
@@ -73,7 +73,7 @@ Whichever you pick, do not write a retry loop around a missing logo. A miss is a
 
 ## If you need more than the mark
 
-`brand` returns the full record — name, description, colours, fonts, socials, every logo variant — for 5 credits. If you find yourself calling the logo endpoint and then scraping the same site for its colours, make one `brand` call instead.
+`brand` returns the full record (name, description, colours, fonts, socials, every logo variant) for 5 credits. If you find yourself using the logo link and then scraping the same site for its colours, make one `brand` call instead.
 
 ## Rules
 

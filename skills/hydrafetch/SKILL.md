@@ -43,13 +43,13 @@ The two surfaces use different schemes, so do not carry one over to the other. R
 | Extract typed JSON matching a schema | Extract | 5 per URL |
 | Read a page's own embedded structured data | Structured | 1 |
 | Retrieve logos, colours, fonts, socials, description | Brand | 5 |
-| Retrieve just an embeddable logo | Logo | 1 |
-| Extract a site's colours, type scale and components | Styleguide | 10 |
+| Show a company's logo in a page | Logo image link | free with a publishable key |
+| Add the site's colours, type scale and components | Brand with `include=styleguide` | 15 |
 | Capture what a page looks like | Screenshot | 5 |
-| List a page's images or links without rendering | Images / Links | 1 |
+| List a page's images or links without rendering | Scrape with `formats: ["images"]` or `["links"]` | 1 |
 | Be told when pages, a site or a search change | Monitors | 1 per page read or site/search check, +1 per change checked against a goal |
 
-Prefer a known URL over a broad search. Prefer map over crawl when only URLs are needed. Prefer a single scrape over a crawl for one page. Prefer logo over brand when the mark is all you need: it costs a fifth as much. Do not use a batch for one or two URLs, and do not loop over scrape for more than a handful.
+Prefer a known URL over a broad search. Prefer map over crawl when only URLs are needed. Prefer a single scrape over a crawl for one page. Prefer the logo image link over brand when the mark is all you need. Do not use a batch for one or two URLs, and do not loop over scrape for more than a handful.
 
 A failed request is never billed, and the price does not change with how hard the page was to retrieve. There is no stealth tier or proxy option to choose: send the URL and read the result.
 
@@ -86,7 +86,7 @@ Two more pages are worth knowing about, and neither is a skill:
 
 When Hydrafetch MCP tools are available:
 
-1. Select the tool whose name directly matches the intent: `scrape`, `map`, `search`, `news`, `extract`, `brand`, `logo`, `styleguide`, `screenshot`, `images`, `jobs_search`, `company_hiring_changes`, `company`, `company_search`, `company_resolve`, `investor_search`, `investor`, and for monitors `monitor_create`, `monitor_list`, `monitor_changes`, `monitor_run`, `monitor_update`, `monitor_delete`.
+1. Select the tool whose name directly matches the intent: `scrape`, `map`, `search`, `news`, `extract`, `brand`, `screenshot`, `jobs_search`, `company_hiring_changes`, `company`, `company_search`, `company_resolve`, `investor_search`, `investor`, and for monitors `monitor_create`, `monitor_list`, `monitor_changes`, `monitor_run`, `monitor_update`, `monitor_delete`.
 2. Read its input schema before constructing arguments.
 3. Use read-only tools without extra confirmation. Confirm with the user before `monitor_create`, `monitor_update`, `monitor_run` or `monitor_delete`: a monitor keeps spending credits on its schedule until it is paused or deleted.
 4. Return source URLs and relevant response metadata.

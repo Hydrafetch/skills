@@ -53,10 +53,10 @@ Returns their URLs without scraping them, one credit. Read the list, pick the ha
 **4. Design system — only if you are rendering something in their brand.**
 
 ```
-GET https://api.hydrafetch.com/v1/web/styleguide?domain=acme.com
+GET https://api.hydrafetch.com/v1/web/brand?domain=acme.com&include=styleguide
 ```
 
-Colours by role with contrast ratios, the dark theme colours when the site has one (`dark` is `null` when it does not, so do not invent one), the type scale, corner radius, button styling and how panels and the header are drawn, read from computed styles in a real browser. It also returns the design as CSS, Tailwind and shadcn/ui stylesheets. 10 credits, so do not call it for a description. To match how the site looks rather than only its tokens, take a screenshot of the page as well.
+Colours by role with contrast ratios, the dark theme colours when the site has one (`dark` is `null` when it does not, so do not invent one), the type scale, corner radius, button styling and how panels and the header are drawn, read from computed styles in a real browser. It also returns the design as CSS, Tailwind and shadcn/ui stylesheets, under `styleguide` in the brand. It adds 10 credits to the brand call, so do not ask for it for a description. To match how the site looks rather than only its tokens, take a screenshot of the page as well.
 
 **5. Hiring — only when the question is about growth, hiring or teams.**
 
@@ -84,7 +84,7 @@ A thorough profile is typically brand (5) plus three scrapes (3) plus a map (1):
 
 - Do not scrape a homepage to get a logo. `brand` returns real assets with dimensions and background suitability.
 - Do not crawl an entire site for a summary.
-- Do not infer a company's colours from a screenshot. `styleguide` returns the resolved hex values.
+- Do not infer a company's colours from a screenshot. Brand with `include=styleguide` returns the resolved hex values.
 - Do not read a hiring trend from one careers page visit. A single read shows what is open, not what changed; hiring changes does.
 - Do not use web search to find what a company announced recently. News returns dated articles; search returns whatever ranks.
 
