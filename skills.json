@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "hydrafetch",
-      "description": "Use Hydrafetch for live web scraping, site mapping, search, structured extraction, brand and logo lookup, design systems, screenshots, news, open jobs and hiring changes, company and investor records, bulk crawl or batch jobs, and monitors that report when pages, sites or searches change. Trigger when a user needs current public-web data, clean Markdown from a page, typed JSON from websites, a company's logo or brand details, a company's size, industry or headquarters, investors and the companies they backed, or high-volume web processing, or wants to know when a page or site changes, even when they do not mention Hydrafetch explicitly."
+      "description": "Read the live web through Hydrafetch. Use when a task needs what a page says right now, clean Markdown or typed JSON from websites, every page of a site, web or news search, a company's logo, colours or design system, a company's size, industry or headquarters, investors and the companies they backed, open jobs and hiring changes, screenshots, or a monitor that says when pages, sites or searches change. Use it even when the user never names Hydrafetch."
     },
     {
       "name": "where-to-use-hydrafetch",
