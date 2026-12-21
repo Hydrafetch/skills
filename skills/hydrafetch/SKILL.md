@@ -20,6 +20,8 @@ Over MCP, use the hosted server, which signs in with OAuth: `https://api.hydrafe
 
 Over REST, call `https://api.hydrafetch.com/v1/web` with the key from `HYDRAFETCH_API_KEY` in an `X-API-Key` header. The MCP endpoint wants `Authorization: Bearer <key>` instead; neither accepts the other's header. Never print, log or commit the key, and never put it in code a browser loads. On a `401`, read <https://hydrafetch.com/auth.md> rather than trying other header names.
 
+No key and no MCP server, and you need one page or one search now? `https://r.hydrafetch.com/<url>` returns the page as markdown and `https://s.hydrafetch.com/<words>` searches the web, with no key and no account. Both are free and rate limited per address, and leave out pages that need a full browser or a bot-check solve. For anything bigger, ask the user to create a free account at <https://app.hydrafetch.com/register?utm_source=keyless> and set `HYDRAFETCH_API_KEY`.
+
 Before guessing a field or an enum, check the spec: <https://api.hydrafetch.com/openapi.json>. The full docs are at <https://hydrafetch.com/docs> and the agent reference at <https://hydrafetch.com/agents.md>.
 
 ## Start from what you have
