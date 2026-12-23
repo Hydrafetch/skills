@@ -66,7 +66,7 @@ Feed the URLs that came back into `extract` with a schema. See the `extract-stru
 
 State the cost before you start a large job. A 5,000 page crawl is 5,000 credits; extracting from all of them is another 25,000. Map first, filter, then spend.
 
-Check the balance if you are unsure. Every response carries `usage.creditsRemaining`.
+Check the balance if you are unsure. Every charged response carries `meta.creditsRemaining`.
 
 ## Handling long jobs
 
